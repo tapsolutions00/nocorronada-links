@@ -1,0 +1,56 @@
+/* Floating blurred spheres/bubbles behind white background */
+.bg-bubbles {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bubble {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  will-change: transform;
+  pointer-events: none;
+}
+
+/* Deep matte black sphere */
+.bubble--black {
+  background: radial-gradient(
+    circle at 32% 28%,
+    rgba(56, 56, 64, 0.92) 0%,
+    rgba(16, 16, 20, 0.98) 46%,
+    rgba(5, 5, 7, 1) 82%,
+    rgba(5, 5, 7, 0.25) 100%
+  );
+}
+
+/* Dark graphite grey sphere */
+.bubble--charcoal {
+  background: radial-gradient(
+    circle at 34% 28%,
+    rgba(128, 132, 144, 0.88) 0%,
+    rgba(54, 56, 64, 0.94) 46%,
+    rgba(28, 30, 36, 0.98) 82%,
+    rgba(28, 30, 36, 0.2) 100%
+  );
+}
+
+/* Metallic chrome sphere with specular highlight & rim reflection */
+.bubble--chrome {
+  background:
+    radial-gradient(
+      circle at 29% 24%,
+      rgba(255, 255, 255, 1) 0%,
+      rgba(242, 245, 250, 0.96) 14%,
+      rgba(166, 174, 188, 0.88) 33%,
+      rgba(74, 80, 92, 0.86) 57%,
+      rgba(26, 28, 34, 0.92) 78%,
+      rgba(206, 214, 228, 0.72) 93%,
+      rgba(206, 214, 228, 0) 100%
+    );
+  box-shadow: inset -7px -12px 24px rgba(12, 14, 18, 0.44);
+}
+

@@ -1,0 +1,173 @@
+/* Liquid Glass buttons — unified dark smoked glass */
+.link {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  min-height: 94px;
+  padding: 20px;
+  border-radius: 22px;
+  text-decoration: none;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: linear-gradient(135deg,
+      rgba(30, 29, 34, 0.78) 0%,
+      rgba(19, 19, 22, 0.68) 55%,
+      rgba(28, 28, 33, 0.75) 100%);
+  box-shadow:
+    0 12px 28px -8px rgba(16, 16, 20, 0.24),
+    0 3px 8px -2px rgba(16, 16, 20, 0.14),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.3),
+    inset 0 -1px 0 0 rgba(255, 255, 255, 0.08);
+  -webkit-tap-highlight-color: transparent;
+  backdrop-filter: blur(20px) saturate(175%);
+  -webkit-backdrop-filter: blur(20px) saturate(175%);
+  transition:
+    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    background 0.3s ease;
+  will-change: transform;
+}
+
+/* Specular light reflection layer (reacts softly to pointer on desktop) */
+.link::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: inherit;
+      rgba(255, 255, 255, 0.24) 0%,
+      rgba(255, 255, 255, 0.07) 42%,
+      transparent 74%);
+  opacity: 0.7;
+  transition: opacity 0.32s ease;
+}
+
+/* Top & diagonal liquid glass rim highlight */
+.link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(118deg,
+      rgba(255, 255, 255, 0.42) 0%,
+      rgba(255, 255, 255, 0.08) 28%,
+      transparent 52%,
+      rgba(255, 255, 255, 0.14) 100%);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  -webkit-mask-composite: xor;
+  padding: 1px;
+  opacity: 0.82;
+  transition: opacity 0.32s ease;
+}
+
+.link>* {
+  position: relative;
+  z-index: 1;
+}
+
+/* Hover & active tactile motion */
+.link:hover {
+  transform: translateY(-3px) scale(1.008);
+  border-color: rgba(255, 255, 255, 0.34);
+  background: linear-gradient(135deg,
+      rgba(32, 31, 37, 0.84) 0%,
+      rgba(20, 20, 24, 0.74) 55%,
+      rgba(30, 30, 36, 0.8) 100%);
+  box-shadow:
+    0 18px 36px -10px rgba(16, 16, 20, 0.32),
+    0 6px 14px -3px rgba(16, 16, 20, 0.16),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.4),
+    inset 0 -1px 0 0 rgba(255, 255, 255, 0.12);
+}
+
+.link:hover::before {
+  opacity: 1;
+}
+
+.link:hover::after {
+  opacity: 1;
+}
+
+.link:active {
+  transform: translateY(0) scale(0.985);
+  transition-duration: 0.12s;
+  box-shadow:
+    0 6px 16px -6px rgba(16, 16, 20, 0.28),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.22);
+}
+
+.link:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 5px;
+}
+
+  .link .detail {
+    color: rgba(236, 236, 240, 0.82);
+  }
+
+  /* Icons */
+  .icon {
+    flex: 0 0 46px;
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    background: #f3f3f5;
+    transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.34s ease;
+  }
+
+  .icon svg {
+    display: block;
+    width: 26px;
+    height: 26px;
+  }
+
+  .strava .icon {
+    background: linear-gradient(155deg, #ff6420 0%, #fc4c02 65%, #df3f00 100%);
+    box-shadow:
+      0 5px 14px rgba(252, 76, 2, 0.32),
+      inset 0 1px 1px rgba(255, 255, 255, 0.45);
+  }
+
+  .instagram .icon {
+    background: linear-gradient(145deg, #7436ca, #d5327f 60%, #ec793c);
+    color: #ffffff;
+    box-shadow:
+      0 5px 14px rgba(213, 50, 127, 0.28),
+      inset 0 1px 1px rgba(255, 255, 255, 0.45);
+  }
+
+  .link:hover .icon {
+    transform: scale(1.06);
+  }
+
+  .link:active .icon {
+    transform: scale(0.98);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+
+    .link,
+    .link::before,
+    .link::after,
+    .icon {
+      transition: none;
+    }
+
+    .link:hover,
+    .link:active,
+    .link:hover .icon,
+    .link:active .icon {
+      transform: none;
+    }
+  }

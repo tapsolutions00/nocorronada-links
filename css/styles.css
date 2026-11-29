@@ -1,0 +1,149 @@
+:root {
+  color-scheme: light;
+  --ink: #222020;
+  --ink-strong: #141416;
+  --muted: #5e5f65;
+  --paper: #ffffff;
+  --paper-soft: #f6f7f9;
+  --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Barlow", "Helvetica Neue", Arial, sans-serif;
+  --font-condensed: "Barlow Semi Condensed", "Barlow", "Helvetica Neue", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  position: relative;
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow-x: hidden;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse 85% 65% at 50% 8%, #ffffff 0%, #fafbfc 55%, #f3f5f8 100%);
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 480px);
+  margin: 0 auto;
+  padding: max(32px, env(safe-area-inset-top)) 24px max(28px, env(safe-area-inset-bottom));
+}
+
+.eyebrow {
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-condensed);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.brand {
+  position: relative;
+  margin: -10px auto -20px;
+}
+
+.logo {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 6vw, 2rem);
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+  text-align: center;
+  margin: 0 0 12px;
+  font-weight: 800;
+  color: var(--ink-strong);
+}
+
+.intro {
+  max-width: 330px;
+  margin: 0 auto 30px;
+  text-align: center;
+  color: var(--muted);
+  font-family: var(--font-condensed);
+  font-size: 1.075rem;
+  font-weight: 500;
+  line-height: 1.54;
+  letter-spacing: 0.01em;
+  text-wrap: balance;
+}
+
+.links {
+  display: grid;
+  gap: 15px;
+}
+
+.label {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -0.025em;
+}
+
+.detail {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-body);
+  font-size: 0.89rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  color: var(--muted);
+}
+
+footer {
+  margin-top: 36px;
+  text-align: center;
+  color: var(--muted);
+}
+
+footer p {
+  margin: 0;
+  font-family: var(--font-condensed);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  line-height: 1.5;
+}
+
+.rule {
+  display: block;
+  height: 3px;
+  width: 24px;
+  border-radius: 2px;
+  background: var(--ink);
+  margin: 0 auto 16px;
+  opacity: 0.85;
+}
+
+@media (min-width: 700px) {
+  main {
+    padding-top: 42px;
+    padding-bottom: 42px;
+  }
+}
