@@ -1,10 +1,10 @@
 :root {
   color-scheme: light;
-  --ink: #222020;
-  --ink-strong: #141416;
-  --muted: #5e5f65;
-  --paper: #ffffff;
-  --paper-soft: #f6f7f9;
+  --ink: #141416;
+  --ink-strong: #0c0c0e;
+  --muted: rgba(18, 18, 22, 0.82);
+  --paper: #ff4518;
+  --paper-soft: #ff7300;
   --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
   --font-body: "Barlow", "Helvetica Neue", Arial, sans-serif;
   --font-condensed: "Barlow Semi Condensed", "Barlow", "Helvetica Neue", Arial, sans-serif;
@@ -30,7 +30,24 @@ body {
   font-family: var(--font-body);
   color: var(--ink);
   background:
-    radial-gradient(ellipse 85% 65% at 50% 8%, #ffffff 0%, #fafbfc 55%, #f3f5f8 100%);
+    radial-gradient(circle at 16% 18%, rgba(255, 10, 52, 0.72) 0%, transparent 46%),
+    radial-gradient(circle at 86% 82%, rgba(255, 240, 0, 0.85) 0%, transparent 48%),
+    linear-gradient(132deg, #ff0f39 0%, #ff4400 36%, #ff7b00 64%, #ffea00 100%);
+  background-size: 145% 145%, 145% 145%, 175% 175%;
+  background-position: 0% 10%, 100% 90%, 15% 45%;
+  animation: ncn-neon-flow 11s ease-in-out infinite alternate;
+}
+
+@keyframes ncn-neon-flow {
+  0% {
+    background-position: 0% 10%, 100% 90%, 10% 30%;
+  }
+  50% {
+    background-position: 65% 35%, 35% 65%, 55% 60%;
+  }
+  100% {
+    background-position: 95% 80%, 5% 15%, 90% 75%;
+  }
 }
 
 main {
@@ -145,5 +162,11 @@ footer p {
   main {
     padding-top: 42px;
     padding-bottom: 42px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+    animation: none;
   }
 }

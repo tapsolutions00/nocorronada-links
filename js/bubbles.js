@@ -4,24 +4,24 @@
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  // Curated set of 8 spheres: black, dark grey, and metallic chrome.
-  // Clearly visible with soft depth blur while keeping the white canvas and logo dominant.
+  // Curated set of 8 luminous spheres matching the neon red, orange, and yellow palette.
+  // Softly blurred and semi-transparent while keeping the black logo as the main focal point.
   const specs = [
     {
-      variant: "chrome",
+      variant: "neon-yellow",
       size: "clamp(125px, 19vw, 220px)",
       x: 17,
-      y: 15,
+      y: 16,
       ax: 7,
       ay: 6,
       fx: 0.00011,
       fy: 0.00014,
       phase: 0.3,
-      blur: 7,
-      opacity: 0.76
+      blur: 8,
+      opacity: 0.72
     },
     {
-      variant: "black",
+      variant: "neon-red",
       size: "clamp(150px, 23vw, 265px)",
       x: 82,
       y: 22,
@@ -30,11 +30,11 @@
       fx: 0.00009,
       fy: 0.00012,
       phase: 1.7,
-      blur: 19,
-      opacity: 0.42
+      blur: 14,
+      opacity: 0.62
     },
     {
-      variant: "charcoal",
+      variant: "neon-orange",
       size: "clamp(110px, 16vw, 190px)",
       x: 56,
       y: 44,
@@ -43,11 +43,11 @@
       fx: 0.00013,
       fy: 0.00009,
       phase: 2.9,
-      blur: 15,
-      opacity: 0.44
+      blur: 12,
+      opacity: 0.58
     },
     {
-      variant: "chrome",
+      variant: "neon-yellow",
       size: "clamp(95px, 14vw, 168px)",
       x: 34,
       y: 62,
@@ -56,11 +56,11 @@
       fx: 0.00014,
       fy: 0.00011,
       phase: 4.1,
-      blur: 6,
-      opacity: 0.78
+      blur: 7,
+      opacity: 0.74
     },
     {
-      variant: "black",
+      variant: "neon-red",
       size: "clamp(135px, 21vw, 245px)",
       x: 12,
       y: 78,
@@ -69,11 +69,11 @@
       fx: 0.00008,
       fy: 0.00011,
       phase: 5.0,
-      blur: 21,
-      opacity: 0.39
+      blur: 16,
+      opacity: 0.6
     },
     {
-      variant: "chrome",
+      variant: "neon-orange",
       size: "clamp(120px, 18vw, 205px)",
       x: 78,
       y: 72,
@@ -82,11 +82,11 @@
       fx: 0.00011,
       fy: 0.00013,
       phase: 0.9,
-      blur: 8,
-      opacity: 0.74
+      blur: 9,
+      opacity: 0.68
     },
     {
-      variant: "charcoal",
+      variant: "neon-yellow",
       size: "clamp(85px, 12vw, 145px)",
       x: 72,
       y: 48,
@@ -95,11 +95,11 @@
       fx: 0.00015,
       fy: 0.0001,
       phase: 3.6,
-      blur: 13,
-      opacity: 0.46
+      blur: 10,
+      opacity: 0.66
     },
     {
-      variant: "black",
+      variant: "neon-red",
       size: "clamp(90px, 13vw, 155px)",
       x: 44,
       y: 86,
@@ -108,8 +108,8 @@
       fx: 0.00012,
       fy: 0.00014,
       phase: 2.2,
-      blur: 17,
-      opacity: 0.38
+      blur: 14,
+      opacity: 0.56
     }
   ];
 
