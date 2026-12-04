@@ -1,10 +1,10 @@
 :root {
   color-scheme: light;
-  --ink: #141416;
-  --ink-strong: #0c0c0e;
-  --muted: rgba(18, 18, 22, 0.82);
-  --paper: #ff4518;
-  --paper-soft: #ff7300;
+  --ink: #0f1c36;
+  --ink-strong: #081226;
+  --muted: rgba(12, 26, 54, 0.84);
+  --paper: #0a2558;
+  --paper-soft: #e8f4ff;
   --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
   --font-body: "Barlow", "Helvetica Neue", Arial, sans-serif;
   --font-condensed: "Barlow Semi Condensed", "Barlow", "Helvetica Neue", Arial, sans-serif;
@@ -30,23 +30,60 @@ body {
   font-family: var(--font-body);
   color: var(--ink);
   background:
-    radial-gradient(circle at 16% 18%, rgba(255, 10, 52, 0.72) 0%, transparent 46%),
-    radial-gradient(circle at 86% 82%, rgba(255, 240, 0, 0.85) 0%, transparent 48%),
-    linear-gradient(132deg, #ff0f39 0%, #ff4400 36%, #ff7b00 64%, #ffea00 100%);
-  background-size: 145% 145%, 145% 145%, 175% 175%;
-  background-position: 0% 10%, 100% 90%, 15% 45%;
-  animation: ncn-neon-flow 11s ease-in-out infinite alternate;
+    radial-gradient(ellipse 95% 60% at 80% 10%, rgba(255, 255, 255, 0.92) 0%, rgba(226, 243, 255, 0.55) 45%, transparent 78%),
+    radial-gradient(ellipse 95% 65% at 15% 92%, rgba(4, 17, 46, 0.92) 0%, rgba(10, 42, 102, 0.55) 48%, transparent 80%),
+    linear-gradient(
+      172deg,
+      #ffffff 0%,
+      #eef7ff 14%,
+      #cbe7ff 28%,
+      #7ec2ff 43%,
+      #3486eb 58%,
+      #144fb8 73%,
+      #0a2b6e 87%,
+      #041438 100%
+    );
+  background-size: 200% 180%, 200% 180%, 140% 140%;
+  background-position: 85% 0%, 15% 100%, 50% 0%;
+  animation: ncn-blue-flow 8s ease-in-out infinite alternate;
 }
 
-@keyframes ncn-neon-flow {
+/* Flowing secondary blue wave layer so the spectrum stays in constant motion */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -18%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 20% 24%, rgba(255, 255, 255, 0.72) 0%, rgba(168, 218, 255, 0.3) 38%, transparent 64%),
+    radial-gradient(circle at 80% 76%, rgba(4, 20, 58, 0.78) 0%, rgba(18, 76, 178, 0.4) 42%, transparent 70%),
+    radial-gradient(circle at 48% 52%, rgba(36, 130, 248, 0.45) 0%, transparent 56%);
+  animation: ncn-blue-drift 9s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes ncn-blue-flow {
   0% {
-    background-position: 0% 10%, 100% 90%, 10% 30%;
+    background-position: 92% 0%, 8% 100%, 10% 0%;
   }
   50% {
-    background-position: 65% 35%, 35% 65%, 55% 60%;
+    background-position: 10% 28%, 90% 72%, 85% 65%;
   }
   100% {
-    background-position: 95% 80%, 5% 15%, 90% 75%;
+    background-position: 78% 12%, 22% 88%, 25% 100%;
+  }
+}
+
+@keyframes ncn-blue-drift {
+  0% {
+    transform: translate3d(-10%, -5%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(10%, 5%, 0) scale(1.08);
+  }
+  100% {
+    transform: translate3d(-6%, 7%, 0) scale(1.03);
   }
 }
 
@@ -136,7 +173,7 @@ h1 {
 footer {
   margin-top: 36px;
   text-align: center;
-  color: var(--muted);
+  color: rgba(244, 249, 255, 0.92);
 }
 
 footer p {
@@ -146,6 +183,7 @@ footer p {
   font-weight: 600;
   letter-spacing: 0.05em;
   line-height: 1.5;
+  text-shadow: 0 1px 10px rgba(4, 18, 48, 0.45);
 }
 
 .rule {
@@ -153,9 +191,8 @@ footer p {
   height: 3px;
   width: 24px;
   border-radius: 2px;
-  background: var(--ink);
+  background: rgba(244, 249, 255, 0.88);
   margin: 0 auto 16px;
-  opacity: 0.85;
 }
 
 @media (min-width: 700px) {
@@ -166,7 +203,8 @@ footer p {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body {
+  body,
+  body::before {
     animation: none;
   }
 }

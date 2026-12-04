@@ -4,112 +4,112 @@
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  // Curated set of 8 luminous spheres matching the neon red, orange, and yellow palette.
-  // Softly blurred and semi-transparent while keeping the black logo as the main focal point.
+  // Curated set of 8 spheres matching the navy -> azure -> ice-white gradient.
+  // Softly blurred and semi-transparent in constant motion behind the content.
   const specs = [
     {
-      variant: "neon-yellow",
+      variant: "navy",
       size: "clamp(125px, 19vw, 220px)",
       x: 17,
       y: 16,
-      ax: 7,
-      ay: 6,
-      fx: 0.00011,
-      fy: 0.00014,
+      ax: 8,
+      ay: 7,
+      fx: 0.00012,
+      fy: 0.00015,
       phase: 0.3,
-      blur: 8,
-      opacity: 0.72
+      blur: 10,
+      opacity: 0.6
     },
     {
-      variant: "neon-red",
+      variant: "azure",
       size: "clamp(150px, 23vw, 265px)",
       x: 82,
       y: 22,
-      ax: 8,
+      ax: 9,
       ay: 7,
-      fx: 0.00009,
-      fy: 0.00012,
+      fx: 0.0001,
+      fy: 0.00013,
       phase: 1.7,
-      blur: 14,
-      opacity: 0.62
+      blur: 13,
+      opacity: 0.64
     },
     {
-      variant: "neon-orange",
+      variant: "azure",
       size: "clamp(110px, 16vw, 190px)",
       x: 56,
       y: 44,
       ax: 11,
       ay: 8,
-      fx: 0.00013,
-      fy: 0.00009,
+      fx: 0.00014,
+      fy: 0.0001,
       phase: 2.9,
-      blur: 12,
+      blur: 11,
       opacity: 0.58
     },
     {
-      variant: "neon-yellow",
+      variant: "ice",
       size: "clamp(95px, 14vw, 168px)",
       x: 34,
       y: 62,
       ax: 12,
-      ay: 7,
-      fx: 0.00014,
-      fy: 0.00011,
+      ay: 8,
+      fx: 0.00015,
+      fy: 0.00012,
       phase: 4.1,
       blur: 7,
       opacity: 0.74
     },
     {
-      variant: "neon-red",
+      variant: "ice",
       size: "clamp(135px, 21vw, 245px)",
       x: 12,
       y: 78,
-      ax: 8,
-      ay: 9,
-      fx: 0.00008,
-      fy: 0.00011,
-      phase: 5.0,
-      blur: 16,
-      opacity: 0.6
-    },
-    {
-      variant: "neon-orange",
-      size: "clamp(120px, 18vw, 205px)",
-      x: 78,
-      y: 72,
       ax: 9,
-      ay: 8,
-      fx: 0.00011,
-      fy: 0.00013,
-      phase: 0.9,
-      blur: 9,
+      ay: 9,
+      fx: 0.00009,
+      fy: 0.00012,
+      phase: 5.0,
+      blur: 12,
       opacity: 0.68
     },
     {
-      variant: "neon-yellow",
+      variant: "ice",
+      size: "clamp(120px, 18vw, 205px)",
+      x: 78,
+      y: 72,
+      ax: 10,
+      ay: 8,
+      fx: 0.00012,
+      fy: 0.00014,
+      phase: 0.9,
+      blur: 8,
+      opacity: 0.72
+    },
+    {
+      variant: "navy",
       size: "clamp(85px, 12vw, 145px)",
       x: 72,
       y: 48,
       ax: 10,
       ay: 9,
-      fx: 0.00015,
-      fy: 0.0001,
+      fx: 0.00016,
+      fy: 0.00011,
       phase: 3.6,
-      blur: 10,
-      opacity: 0.66
+      blur: 11,
+      opacity: 0.56
     },
     {
-      variant: "neon-red",
+      variant: "azure",
       size: "clamp(90px, 13vw, 155px)",
       x: 44,
       y: 86,
       ax: 11,
       ay: 6,
-      fx: 0.00012,
-      fy: 0.00014,
+      fx: 0.00013,
+      fy: 0.00015,
       phase: 2.2,
-      blur: 14,
-      opacity: 0.56
+      blur: 10,
+      opacity: 0.66
     }
   ];
 
