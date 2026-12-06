@@ -113,13 +113,29 @@
     }
   ];
 
-  const bubbles = specs.map((spec) => {
+  const MARK_SRC = "assets/logo-mark.png";
+
+  const bubbles = specs.map((spec, index) => {
     const el = document.createElement("span");
     el.className = `bubble bubble--${spec.variant}`;
     el.style.width = spec.size;
     el.style.height = spec.size;
-    el.style.opacity = String(spec.opacity);
-    el.style.filter = `blur(${spec.blur}px)`;
+    el.style.setProperty("--orb-opacity", String(spec.opacity));
+    el.style.setProperty("--orb-blur", `${spec.blur}px`);
+    el.style.setProperty("--mark-rot", `${((index % 2 === 0 ? 1 : -1) * (3 + index)).toFixed(1)}deg`);
+
+    const orb = document.createElement("span");
+    orb.className = "bubble__orb";
+
+    const mark = document.createElement("img");
+    mark.className = "bubble__mark";
+    mark.src = MARK_SRC;
+    mark.alt = "";
+    mark.setAttribute("aria-hidden", "true");
+    mark.decoding = "async";
+
+    el.appendChild(orb);
+    el.appendChild(mark);
     container.appendChild(el);
     return { el, spec };
   });
@@ -135,11 +151,12 @@
       const dy = Math.cos(elapsed * spec.fy + spec.phase * 0.8) * spec.ay
         + Math.sin(elapsed * spec.fy * 0.58 + spec.phase * 1.9) * (spec.ay * 0.4);
       const scale = 1 + Math.sin(elapsed * 0.00022 + spec.phase) * 0.045;
+      const tilt = Math.sin(elapsed * 0.00018 + spec.phase) * 5;
 
       const px = ((spec.x + dx) / 100) * vw;
       const py = ((spec.y + dy) / 100) * vh;
 
-      el.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0) translate(-50%, -50%) scale(${scale.toFixed(3)})`;
+      el.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0) translate(-50%, -50%) scale(${scale.toFixed(3)}) rotate(${tilt.toFixed(2)}deg)`;
     }
   }
 
